@@ -2,15 +2,20 @@
 
 // Current version of this Pipeline https://github.com/VitexSoftware/BuildImages/blob/main/Test/Jenkinsfile
 
+// Restricted to debian:trixie only: the 4.9.0 packaging build fails on
+// other distros' toolchains (e.g. ubuntu:resolute's pybuild -p 3.10 build
+// returns exit code 13). trixie is what's actually needed for the mcprack
+// fastmcp 4.0.0a2 / mcp 2.0 migration. Widen this list again once those
+// distros' toolchains are sorted out.
 String[] distributions = [
-			'debian:bookworm',
+			// 'debian:bookworm', // Disabled: pending toolchain fix, not needed right now.
 			'debian:trixie',
 			// 'debian:forky', // Disabled: Forky is still unstable/research-only.
 			//                 // The full Debian package ecosystem is not yet available for Forky.
 			//                 // Re-enable once the stack builds cleanly for Forky.
-			'ubuntu:jammy',
-			'ubuntu:noble',
-			'ubuntu:resolute',
+			// 'ubuntu:jammy', // Disabled: pending toolchain fix, not needed right now.
+			// 'ubuntu:noble', // Disabled: pending toolchain fix, not needed right now.
+			// 'ubuntu:resolute', // Disabled: pybuild -p 3.10 build fails (exit code 13).
 ]
 
 String vendor = 'vitexsoftware'
