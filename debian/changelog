@@ -1,5 +1,9 @@
 python-anyio (4.9.0-1~vitex1) unstable; urgency=medium
 
+  * Add explicit runtime Depends: python3-typing-extensions (>= 4.16.0).
+    anyio 4.9 imports typing_extensions.sentinel on Python < 3.15; older
+    typing-extensions builds only provide Sentinel and crash at import time.
+
   * Update to upstream 4.9.0, required by mcp 2.0.0b2 / httpx2 2.9.1 for
     the mcprack fastmcp 4.0.0a2 migration.
 

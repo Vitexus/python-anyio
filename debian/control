@@ -20,7 +20,8 @@ Rules-Requires-Root: no
 Package: python3-anyio
 Architecture: all
 Depends: ${misc:Depends},
-         ${python3:Depends}
+         ${python3:Depends},
+         python3-typing-extensions (>= 4.16.0)
 Description: Asynchronous compatibility layer (Python 3)
  This module provides a bridge to run the same sources unmodified
  on asyncio, curio and trio.
